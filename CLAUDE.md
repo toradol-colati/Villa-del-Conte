@@ -18,6 +18,8 @@ nessun framework, nessun `package.json`, nessuno step di build.
 - `style.css` — tutto il CSS del sito
 - `images/` — immagini servite, con varianti webp a 480/960/1600px;
   `images/_originals/` contiene i sorgenti ad alta risoluzione ed e' ignorata da git
+- `progetti/` — materiale di lavoro per altri clienti (es. `valeria-toraldo/`), escluso dal
+  deploy tramite `.vercelignore`
 - `tools/` — script Python di manutenzione, in gran parte **obsoleti**; l'unico che
   serve ancora regolarmente e' `optimize_images.py`
 
