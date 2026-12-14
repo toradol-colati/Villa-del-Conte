@@ -139,7 +139,3 @@ tempo, quindi non servono aggiornamenti push.
 - **Il sito fa le stesse cose:** si apre da un link o da un QR senza installare nulla, si
   trova su Google, e si puo' aggiungere alla schermata Home come un'icona.
 
-## Grafiche
-
-Vedi [`grafiche/index.html`](grafiche/index.html): palette, tipografia e mockup di sito,
-card Wallet e scheda Google. Si apre direttamente nel browser.
