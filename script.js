@@ -448,7 +448,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === LOADING LOGIC ===
     const body = document.body;
-    body.classList.add('loading');
+    // Lo scroll si blocca solo dove c'e' il loader (la home), non negli articoli
+    if (document.getElementById('loader-wrapper')) body.classList.add('loading');
     const loaderStart = performance.now();
 
     window.addEventListener('load', () => {
