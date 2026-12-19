@@ -379,7 +379,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === INTERSECTION OBSERVER FOR SMART SCROLLING ===
     const observerOptions = {
-        threshold: 0.1, // Trigger when 10% is visible
+        // Basta che entri un pixel: con 0.1 un blocco piu' alto di dieci schermi
+        // (gli articoli del Notebook su schermi bassi o con lo zoom) non compariva mai.
+        threshold: 0,
         rootMargin: "0px 0px -50px 0px"
     };
 
