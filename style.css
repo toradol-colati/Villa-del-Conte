@@ -1048,8 +1048,16 @@ main>div.container {
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+  /* Chiusa, la risposta sparisce anche per gli screen reader, ma solo a
+     chiusura finita (ritardo di 0.4s) per non tagliare l'animazione */
+  visibility: hidden;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out, visibility 0s 0.4s;
   padding: 0;
+}
+
+.faq-question.active + .faq-answer {
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .faq-answer p {

@@ -398,6 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
         q.addEventListener('click', () => {
             // Toggle current
             q.classList.toggle('active');
+            q.setAttribute('aria-expanded', q.classList.contains('active'));
             const answer = q.nextElementSibling;
             if (q.classList.contains('active')) {
                 answer.style.maxHeight = answer.scrollHeight + "px";
