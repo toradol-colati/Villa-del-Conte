@@ -176,6 +176,13 @@ header {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* Finche' c'e' il segnaposto il riquadro si allunga quanto serve: su telefono
+   era alto 200px e il link "aprila in una nuova scheda" finiva tagliato.
+   Con la mappa caricata torna all'altezza fissa. */
+.map-container:has(.map-placeholder) {
+  height: auto;
+}
+
 .map-container iframe {
   width: 100%;
   height: 100%;

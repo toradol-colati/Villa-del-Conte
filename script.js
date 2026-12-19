@@ -405,6 +405,8 @@ document.addEventListener('DOMContentLoaded', () => {
             frame.title = 'Mappa della zona di Villa del Conte';
             frame.referrerPolicy = 'no-referrer-when-downgrade';
             holder.replaceWith(frame);
+            // Il pulsante non c'e' piu': il focus passa alla mappa invece di tornare in cima
+            frame.focus();
         });
     }
 
