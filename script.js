@@ -77,11 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 img("images/house/bagno/bagno-01", "Bagno - La Conte House"),
                 img("images/house/bagno/bagno-02", "Bagno - La Conte House"),
                 img("images/house/bagno/bagno-03", "Bagno - La Conte House"),
-                img("images/house/bagno/bagno-04", "Bagno - La Conte House"),
-                // Foto WhatsApp non ancora ottimizzate — aggiungi dopo aver eseguito optimize_images.py
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.13.jpeg", "Bagno - La Conte House"),
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.39.jpeg", "Bagno - La Conte House"),
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.49.jpeg", "Bagno - La Conte House")
+                img("images/house/bagno/bagno-04", "Bagno - La Conte House")
             ],
             "esterno": [
                 img("images/house/esterno/esterno-01", "Esterno - La Conte House"),
