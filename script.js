@@ -336,6 +336,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Un indirizzo come /#blog o /#faq apre direttamente quella sezione
+    const tabFromHash = document.getElementById('tab-' + location.hash.slice(1));
+    if (tabFromHash) tabFromHash.click();
+
     // === I18N SYSTEM ===
     const langSwitch = document.getElementById('lang-switch');
     // Default to Italian or user's previously saved lang
