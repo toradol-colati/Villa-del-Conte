@@ -602,16 +602,16 @@
                 <h4 class="footer-heading" data-i18n="footer_nav">Naviga</h4>
                 <ul class="footer-links">
                     <li><a href="#"
-                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); document.getElementById('tab-strutture').click(); return false;"
+                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); var t = document.getElementById('tab-strutture'); t.click(); t.focus({preventScroll: true}); return false;"
                             data-i18n="nav_structures">Le Strutture</a></li>
                     <li><a href="#"
-                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); document.getElementById('tab-chi-siamo').click(); return false;"
+                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); var t = document.getElementById('tab-chi-siamo'); t.click(); t.focus({preventScroll: true}); return false;"
                             data-i18n="nav_about">Chi Siamo</a></li>
                     <li><a href="#"
-                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); document.getElementById('tab-faq').click(); return false;"
+                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); var t = document.getElementById('tab-faq'); t.click(); t.focus({preventScroll: true}); return false;"
                             data-i18n="nav_faq">FAQ</a></li>
                     <li><a href="#"
-                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); document.getElementById('tab-blog').click(); return false;"
+                            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); var t = document.getElementById('tab-blog'); t.click(); t.focus({preventScroll: true}); return false;"
                             data-i18n="nav_blog">Notebook</a></li>
                 </ul>
             </div>
