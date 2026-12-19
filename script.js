@@ -109,9 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightbox = document.createElement('div');
     lightbox.id = 'lightbox';
     lightbox.className = 'lightbox';
+    // Finestra modale: da aperta tastiera e screen reader restano qui dentro
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Galleria fotografica');
 
-    const closeBtn = document.createElement('span');
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
     closeBtn.className = 'lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Chiudi');
     closeBtn.innerHTML = '&times;';
 
     const maxImg = document.createElement('img');
@@ -125,12 +131,16 @@ document.addEventListener('DOMContentLoaded', () => {
     lbLabel.style.right = '30px';
     lbLabel.style.position = 'fixed';
     
-    const lbPrev = document.createElement('span');
+    const lbPrev = document.createElement('button');
+    lbPrev.type = 'button';
     lbPrev.className = 'lightbox-nav lightbox-prev';
+    lbPrev.setAttribute('aria-label', 'Immagine precedente');
     lbPrev.innerHTML = '&#10094;';
 
-    const lbNext = document.createElement('span');
+    const lbNext = document.createElement('button');
+    lbNext.type = 'button';
     lbNext.className = 'lightbox-nav lightbox-next';
+    lbNext.setAttribute('aria-label', 'Immagine successiva');
     lbNext.innerHTML = '&#10095;';
 
     lightbox.appendChild(closeBtn);
@@ -144,11 +154,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lbCurrentIndex = 0;
     window.lbSyncCarousel = null;
 
+    // Elemento che aveva il focus prima dell'apertura: ci si torna alla chiusura
+    let lbReturnFocus = null;
+
     window.openLightboxWithArray = function() {
+        lbReturnFocus = document.activeElement;
         lightbox.style.display = 'flex';
         setTimeout(() => lightbox.classList.add('show'), 10);
         updateLightboxImg();
         document.body.style.overflow = 'hidden';
+        closeBtn.focus({ preventScroll: true });
     };
 
     function updateLightboxImg() {
@@ -183,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeLightbox() {
         lightbox.classList.remove('show');
+        if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus({ preventScroll: true });
         setTimeout(() => {
             lightbox.style.display = 'none';
             document.body.style.overflow = 'auto';
@@ -197,6 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if(e.key === 'ArrowLeft') lbPrev.click();
             if(e.key === 'ArrowRight') lbNext.click();
             if(e.key === 'Escape') closeLightbox();
+            // Tab e Maiusc+Tab girano tra i tre pulsanti senza finire dietro la foto
+            if(e.key === 'Tab') {
+                const controls = [closeBtn, lbPrev, lbNext];
+                const i = controls.indexOf(document.activeElement);
+                const next = e.shiftKey ? (i <= 0 ? controls.length - 1 : i - 1) : (i + 1) % controls.length;
+                controls[next].focus();
+                e.preventDefault();
+            }
         }
     });
 
@@ -272,6 +296,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateImage();
             };
             window.openLightboxWithArray();
+        });
+
+        // La foto apre la galleria anche da tastiera, con Invio o spazio
+        imageElement.tabIndex = 0;
+        imageElement.setAttribute('role', 'button');
+        imageElement.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                imageElement.click();
+            }
         });
 
         updateImage();
