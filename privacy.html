@@ -72,6 +72,19 @@
             font-size: 0.95em;
         }
 
+        /* Su schermi stretti scorre la tabella, non tutta la pagina; tabindex="0"
+           permette di scorrerla anche da tastiera */
+        .tabella {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .tabella table {
+            margin: 0;
+        }
+
+        .tabella:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
         th, td {
             padding: 10px 12px;
             border: 1px solid #e5e0d5;
@@ -134,6 +147,7 @@
             GDPR). Ti chiediamo di non inserire nel messaggio informazioni su salute o altri dati sensibili.</p>
 
         <h2>3. Finalità e base giuridica</h2>
+        <div class="tabella" role="region" aria-label="Finalità e base giuridica" tabindex="0">
         <table>
             <thead>
                 <tr>
@@ -165,6 +179,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
         <p>Il conferimento dei dati è facoltativo, ma senza email o telefono non possiamo risponderti.
             Non inviamo newsletter e non facciamo marketing automatizzato.</p>
 
@@ -179,6 +194,7 @@
 
         <h2>5. Destinatari e fornitori</h2>
         <p>I dati possono essere trattati dai seguenti fornitori, in qualità di responsabili o autonomi titolari:</p>
+        <div class="tabella" role="region" aria-label="Destinatari e fornitori" tabindex="0">
         <table>
             <thead>
                 <tr>
@@ -215,6 +231,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
         <p>I dati non vengono venduti né ceduti per finalità di marketing di terzi.</p>
 
         <h2>6. Trasferimenti fuori dall'Unione Europea</h2>
