@@ -337,7 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Gli screen reader scelgono la pronuncia da qui: senza questo
         // aggiornamento leggerebbero ogni lingua con le regole dell'italiano.
-        document.documentElement.setAttribute('lang', currentLang);
+        // Solo sulle pagine tradotte: gli articoli del Notebook restano in italiano.
+        if (document.querySelector('[data-i18n]')) document.documentElement.setAttribute('lang', currentLang);
 
         const elementsToTranslate = document.querySelectorAll('[data-i18n]');
         elementsToTranslate.forEach(el => {
