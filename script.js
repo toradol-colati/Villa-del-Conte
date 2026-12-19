@@ -77,11 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 img("images/house/bagno/bagno-01", "Bagno - La Conte House"),
                 img("images/house/bagno/bagno-02", "Bagno - La Conte House"),
                 img("images/house/bagno/bagno-03", "Bagno - La Conte House"),
-                img("images/house/bagno/bagno-04", "Bagno - La Conte House"),
-                // Foto WhatsApp non ancora ottimizzate — aggiungi dopo aver eseguito optimize_images.py
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.13.jpeg", "Bagno - La Conte House"),
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.39.jpeg", "Bagno - La Conte House"),
-                imgRaw("images/house/bagno/WhatsApp Image 2026-04-15 at 22.10.49.jpeg", "Bagno - La Conte House")
+                img("images/house/bagno/bagno-04", "Bagno - La Conte House")
             ],
             "esterno": [
                 img("images/house/esterno/esterno-01", "Esterno - La Conte House"),
@@ -113,9 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightbox = document.createElement('div');
     lightbox.id = 'lightbox';
     lightbox.className = 'lightbox';
+    // Finestra modale: da aperta tastiera e screen reader restano qui dentro
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Galleria fotografica');
 
-    const closeBtn = document.createElement('span');
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
     closeBtn.className = 'lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Chiudi');
     closeBtn.innerHTML = '&times;';
 
     const maxImg = document.createElement('img');
@@ -129,12 +131,16 @@ document.addEventListener('DOMContentLoaded', () => {
     lbLabel.style.right = '30px';
     lbLabel.style.position = 'fixed';
     
-    const lbPrev = document.createElement('span');
+    const lbPrev = document.createElement('button');
+    lbPrev.type = 'button';
     lbPrev.className = 'lightbox-nav lightbox-prev';
+    lbPrev.setAttribute('aria-label', 'Immagine precedente');
     lbPrev.innerHTML = '&#10094;';
 
-    const lbNext = document.createElement('span');
+    const lbNext = document.createElement('button');
+    lbNext.type = 'button';
     lbNext.className = 'lightbox-nav lightbox-next';
+    lbNext.setAttribute('aria-label', 'Immagine successiva');
     lbNext.innerHTML = '&#10095;';
 
     lightbox.appendChild(closeBtn);
@@ -148,11 +154,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lbCurrentIndex = 0;
     window.lbSyncCarousel = null;
 
+    // Elemento che aveva il focus prima dell'apertura: ci si torna alla chiusura
+    let lbReturnFocus = null;
+
     window.openLightboxWithArray = function() {
+        lbReturnFocus = document.activeElement;
         lightbox.style.display = 'flex';
         setTimeout(() => lightbox.classList.add('show'), 10);
         updateLightboxImg();
         document.body.style.overflow = 'hidden';
+        closeBtn.focus({ preventScroll: true });
     };
 
     function updateLightboxImg() {
@@ -187,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeLightbox() {
         lightbox.classList.remove('show');
+        if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus({ preventScroll: true });
         setTimeout(() => {
             lightbox.style.display = 'none';
             document.body.style.overflow = 'auto';
@@ -201,6 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if(e.key === 'ArrowLeft') lbPrev.click();
             if(e.key === 'ArrowRight') lbNext.click();
             if(e.key === 'Escape') closeLightbox();
+            // Tab e Maiusc+Tab girano tra i tre pulsanti senza finire dietro la foto
+            if(e.key === 'Tab') {
+                const controls = [closeBtn, lbPrev, lbNext];
+                const i = controls.indexOf(document.activeElement);
+                const next = e.shiftKey ? (i <= 0 ? controls.length - 1 : i - 1) : (i + 1) % controls.length;
+                controls[next].focus();
+                e.preventDefault();
+            }
         }
     });
 
@@ -278,6 +298,16 @@ document.addEventListener('DOMContentLoaded', () => {
             window.openLightboxWithArray();
         });
 
+        // La foto apre la galleria anche da tastiera, con Invio o spazio
+        imageElement.tabIndex = 0;
+        imageElement.setAttribute('role', 'button');
+        imageElement.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                imageElement.click();
+            }
+        });
+
         updateImage();
     }
 
@@ -305,6 +335,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (target) target.classList.add('active');
         });
     });
+
+    // Un indirizzo come /#blog o /#faq apre direttamente quella sezione
+    const tabFromHash = document.getElementById('tab-' + location.hash.slice(1));
+    if (tabFromHash) tabFromHash.click();
 
     // === I18N SYSTEM ===
     const langSwitch = document.getElementById('lang-switch');
@@ -341,7 +375,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Gli screen reader scelgono la pronuncia da qui: senza questo
         // aggiornamento leggerebbero ogni lingua con le regole dell'italiano.
-        document.documentElement.setAttribute('lang', currentLang);
+        // Solo sulle pagine tradotte: gli articoli del Notebook restano in italiano.
+        if (document.querySelector('[data-i18n]')) document.documentElement.setAttribute('lang', currentLang);
 
         const elementsToTranslate = document.querySelectorAll('[data-i18n]');
         elementsToTranslate.forEach(el => {
@@ -374,12 +409,16 @@ document.addEventListener('DOMContentLoaded', () => {
             frame.title = 'Mappa della zona di Villa del Conte';
             frame.referrerPolicy = 'no-referrer-when-downgrade';
             holder.replaceWith(frame);
+            // Il pulsante non c'e' piu': il focus passa alla mappa invece di tornare in cima
+            frame.focus();
         });
     }
 
     // === INTERSECTION OBSERVER FOR SMART SCROLLING ===
     const observerOptions = {
-        threshold: 0.1, // Trigger when 10% is visible
+        // Basta che entri un pixel: con 0.1 un blocco piu' alto di dieci schermi
+        // (gli articoli del Notebook su schermi bassi o con lo zoom) non compariva mai.
+        threshold: 0,
         rootMargin: "0px 0px -50px 0px"
     };
 
@@ -400,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
         q.addEventListener('click', () => {
             // Toggle current
             q.classList.toggle('active');
+            q.setAttribute('aria-expanded', q.classList.contains('active'));
             const answer = q.nextElementSibling;
             if (q.classList.contains('active')) {
                 answer.style.maxHeight = answer.scrollHeight + "px";
@@ -414,7 +454,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === LOADING LOGIC ===
     const body = document.body;
-    body.classList.add('loading');
+    // Lo scroll si blocca solo dove c'e' il loader (la home), non negli articoli
+    if (document.getElementById('loader-wrapper')) body.classList.add('loading');
     const loaderStart = performance.now();
 
     window.addEventListener('load', () => {

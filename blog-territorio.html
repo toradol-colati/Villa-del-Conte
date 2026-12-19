@@ -93,6 +93,11 @@
     .editorial-row { display: flex; flex-wrap: wrap; gap: 50px; align-items: start; margin-bottom: 40px; }
     .text-column { flex: 1; min-width: 300px; }
     .image-column { flex: 1; min-width: 300px; }
+    /* Sotto i 360 px (telefoni piccoli, zoom al 400%) il testo usciva dallo schermo */
+    @media (max-width: 359.98px) {
+        .text-column, .image-column { min-width: 0; }
+        main { padding: 40px 20px !important; }
+    }
 </style>
 </head>
 <body style="background-color: #fdfbf7; margin: 0; padding: 0;">

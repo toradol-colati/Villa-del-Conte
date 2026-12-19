@@ -72,6 +72,19 @@
             font-size: 0.95em;
         }
 
+        /* Su schermi stretti scorre la tabella, non tutta la pagina; tabindex="0"
+           permette di scorrerla anche da tastiera */
+        .tabella {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .tabella table {
+            margin: 0;
+        }
+
+        .tabella:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
         th, td {
             padding: 10px 12px;
             border: 1px solid #e5e0d5;
@@ -115,6 +128,7 @@
         <h2>Titolare</h2>
         <p>Le strutture La Villa e La Conte House sono date in locazione per finalità turistiche da un privato, al di
             fuori dell'esercizio di attività d'impresa.</p>
+        <div class="tabella" role="region" aria-label="Titolare" tabindex="0">
         <table>
             <tbody>
                 <tr>
@@ -141,11 +155,13 @@
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <h2>Codice Identificativo Nazionale (CIN)</h2>
         <p>Ai sensi dell'art. 13-ter del D.L. 145/2023, le strutture sono identificate dai seguenti codici.
             I codici assegnati sono in corso di pubblicazione su questa pagina; nel frattempo vengono comunicati
             insieme alla conferma della prenotazione e si possono richiedere ai contatti qui sopra.</p>
+        <div class="tabella" role="region" aria-label="Codice Identificativo Nazionale (CIN)" tabindex="0">
         <table>
             <tbody>
                 <tr>
@@ -158,6 +174,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <h2>Natura del sito</h2>
         <p>Questo sito ha finalità informativa e non costituisce offerta al pubblico. Non è presente alcun sistema di
